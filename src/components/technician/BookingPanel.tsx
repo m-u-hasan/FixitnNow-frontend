@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CalendarDays, CheckCircle2, Clock, Lock } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/Badge";
@@ -48,7 +48,7 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     setValue,
     setError,
     reset,
@@ -62,8 +62,8 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
     },
   });
 
-  const selectedServiceId = watch("serviceId");
-  const selectedScheduledAt = watch("scheduledAt");
+  const selectedServiceId = useWatch({ control, name: "serviceId" });
+  const selectedScheduledAt = useWatch({ control, name: "scheduledAt" });
   const selectedService = activeServices.find(
     (service) => service.id === selectedServiceId,
   );

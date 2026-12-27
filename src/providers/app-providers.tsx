@@ -71,7 +71,7 @@ function SessionWatcher() {
     queryClient
       .fetchQuery({
         queryKey: queryKeys.me,
-        queryFn: getMe,
+        queryFn: () => getMe(),
         staleTime: 60_000,
       })
       .then((user) => {

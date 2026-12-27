@@ -24,7 +24,8 @@ export function register(payload: RegisterPayload) {
   });
 }
 
-// GET /api/auth/me -> user + technicianProfile (null for non-technicians)
-export function getMe() {
-  return apiFetch<AuthUser>("/api/auth/me");
+// GET /api/auth/me -> user + technicianProfile (null for non-technicians).
+// Pass a token right after login before the cookie is saved.
+export function getMe(token?: string) {
+  return apiFetch<AuthUser>("/api/auth/me", token ? { token, auth: false } : undefined);
 }

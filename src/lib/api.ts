@@ -12,6 +12,9 @@ type RequestOptions = {
   body?: unknown;
   // Public endpoints skip the Authorization header.
   auth?: boolean;
+  // Override the token for one request (used right after login, before the
+  // session is saved in the store and cookies).
+  token?: string;
 };
 
 // Turns { page: 1, search: "", minPrice: undefined } into "?page=1".
@@ -33,7 +36,8 @@ export function buildQueryString(
 
 async function apiRequest<T>(path: string, options: RequestOptions = {}) {
   const { method = "GET", body, auth = true } = options;
-  const token = auth ? getToken() : null;
+  const savedToken = auth ? getToken() : null;
+  const token = options.token ?? savedToken;
 
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -65,7 +69,7 @@ async function apiRequest<T>(path: string, options: RequestOptions = {}) {
   // An expired or invalid token clears the saved session. We only do this
   // when a token was actually sent, so a wrong password on the login form
   // never wipes an unrelated session.
-  if (response.status === 401 && token) {
+  if (response.status === 401 && savedToken) {
     clearAuthSession();
   }
 
