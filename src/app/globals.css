@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+/* Design tokens for the warm, editorial look: paper background, ink text,
+   a single deep teal accent and soft tinted surfaces for status badges. */
+:root {
+  color-scheme: light;
+
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --muted: #6b6862;
+  --line: #e7e3da;
+  --accent: #0f5b4c;
+  --accent-hover: #0b473c;
+  --accent-soft: #e9f2ef;
+
+  --status-amber-bg: #fbf1de;
+  --status-amber-ink: #7a4a08;
+  --status-amber-line: #f0dfc0;
+
+  --status-blue-bg: #e8f0fb;
+  --status-blue-ink: #1e4a82;
+  --status-blue-line: #cfe0f5;
+
+  --status-red-bg: #fbeae8;
+  --status-red-ink: #9a2b21;
+  --status-red-line: #f1cbc7;
+
+  --status-purple-bg: #f0ebfa;
+  --status-purple-ink: #5b3b99;
+  --status-purple-line: #ded2f2;
+
+  --status-green-bg: #e5f3eb;
+  --status-green-ink: #1c6b43;
+  --status-green-line: #c6e4d3;
+
+  --status-gray-bg: #f1efea;
+  --status-gray-ink: #55524c;
+  --status-gray-line: #e2ded5;
+
+  --status-darkred-bg: #f3e4e2;
+  --status-darkred-ink: #7a1b14;
+  --status-darkred-line: #e2c4c0;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+/* Keyboard users always get a visible ring; mouse clicks stay clean. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
