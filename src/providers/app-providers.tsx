@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   QueryClient,
   QueryClientProvider,
@@ -120,7 +120,12 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SessionWatcher />
+      {/* SessionWatcher reads usePathname to know where to redirect after
+          an expired session. The boundary keeps shared layouts prerenderable
+          for routes with dynamic params (like /bookings/[id]/pay). */}
+      <Suspense fallback={null}>
+        <SessionWatcher />
+      </Suspense>
       {children}
       <Toaster
         position="top-right"
