@@ -113,7 +113,12 @@ export function RegisterForm() {
           want to offer your own services.
         </p>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          method="post"
+          noValidate
+          className="mt-6 space-y-4"
+        >
           <Field label="Full name" htmlFor="register-name" error={errors.name?.message}>
             <Input
               id="register-name"

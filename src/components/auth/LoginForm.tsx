@@ -128,7 +128,12 @@ export function LoginForm() {
           </div>
         ) : null}
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          method="post"
+          noValidate
+          className="mt-6 space-y-4"
+        >
           <Field label="Email" htmlFor="login-email" error={errors.email?.message}>
             <Input
               id="login-email"
