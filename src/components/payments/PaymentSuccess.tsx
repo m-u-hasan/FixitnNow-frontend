@@ -8,7 +8,6 @@ import { CheckCircle2, Clock, RefreshCw } from "lucide-react";
 import { BookingStatusBadge } from "@/components/bookings/StatusBadge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Spinner } from "@/components/ui/Spinner";
 import { getBooking } from "@/lib/api/bookings";
@@ -139,42 +138,66 @@ export function PaymentSuccess() {
   // Payment exists but we cannot connect it to a booking automatically.
   if (!bookingId) {
     return (
-      <EmptyState
-        title="Payment received"
-        description="Thanks! We couldn't match this checkout to a booking automatically, but your bookings page will show the latest status."
-        action={
+      <Card className="p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          Payment
+        </p>
+        <h1 className="mt-1.5 font-display text-4xl leading-tight text-ink">
+          Payment received
+        </h1>
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+          Thanks! We couldn&apos;t match this checkout to a booking
+          automatically, but your bookings page will show the latest status.
+          You haven&apos;t been charged twice — there&apos;s nothing else to do.
+        </p>
+        <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/dashboard/customer/bookings"
-            className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
           >
             View my bookings
           </Link>
-        }
-      />
+          <Link
+            href="/"
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+          >
+            Back to home
+          </Link>
+        </div>
+      </Card>
     );
   }
 
   if (bookingQuery.isError && !booking) {
     return (
-      <ErrorState
-        title="We couldn't check the payment status"
-        message={getErrorMessage(
-          bookingQuery.error,
-          "Your payment may still have gone through. Check your bookings before trying again.",
-        )}
-        onRetry={() => {
-          bookingQuery.refetch();
-          paymentsQuery.refetch();
-        }}
-        action={
-          <Link
-            href="/dashboard/customer/bookings"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-[#d6d0c4]"
-          >
-            View my bookings
-          </Link>
-        }
-      />
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+          Payment
+        </p>
+        <h1 className="mt-1.5 font-display text-4xl leading-tight text-ink">
+          We couldn&apos;t check the payment status
+        </h1>
+        <div className="mt-4">
+          <ErrorState
+            message={getErrorMessage(
+              bookingQuery.error,
+              "Your payment may still have gone through. Check your bookings before trying again.",
+            )}
+            onRetry={() => {
+              bookingQuery.refetch();
+              paymentsQuery.refetch();
+            }}
+            action={
+              <Link
+                href="/dashboard/customer/bookings"
+                className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+              >
+                View my bookings
+              </Link>
+            }
+          />
+        </div>
+      </div>
     );
   }
 
