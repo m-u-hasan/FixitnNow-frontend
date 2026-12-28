@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { buttonClasses } from "@/components/ui/Button";
 import { formatBDT } from "@/lib/format";
 import { getCategoryIllustration } from "@/lib/category-visuals";
 import type { ServiceListItem } from "@/types";
@@ -65,7 +66,7 @@ export function ServiceCard({ service }: { service: ServiceListItem }) {
           </div>
           <Link
             href={`/technicians/${service.technicianId}`}
-            className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+            className={buttonClasses({ variant: "secondary", size: "sm" })}
           >
             View
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

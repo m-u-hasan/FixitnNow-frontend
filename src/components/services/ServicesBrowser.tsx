@@ -281,7 +281,7 @@ export function ServicesBrowser() {
       </div>
 
       {/* Tabs switch between services and technicians without losing the URL pattern */}
-      <div className="mt-6 inline-flex rounded-lg border border-line bg-surface p-1" role="tablist" aria-label="Browse type">
+      <div className="mt-6 inline-flex rounded-lg border border-accent-line bg-accent-soft p-1" role="tablist" aria-label="Browse type">
         <button
           type="button"
           role="tab"
@@ -291,7 +291,7 @@ export function ServicesBrowser() {
             "inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
             tab === "services"
               ? "bg-accent text-white"
-              : "text-muted hover:text-ink",
+              : "text-accent hover:bg-accent-soft-hover",
           )}
         >
           <Wrench className="h-4 w-4" aria-hidden="true" />
@@ -306,7 +306,7 @@ export function ServicesBrowser() {
             "inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition-colors",
             tab === "technicians"
               ? "bg-accent text-white"
-              : "text-muted hover:text-ink",
+              : "text-accent hover:bg-accent-soft-hover",
           )}
         >
           <Users className="h-4 w-4" aria-hidden="true" />

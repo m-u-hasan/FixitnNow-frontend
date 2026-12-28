@@ -8,7 +8,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Select } from "@/components/ui/Select";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -186,13 +186,13 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <Link
               href={`/auth/login?next=/technicians/${technician.id}`}
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className={buttonClasses({ size: "md" })}
             >
               Sign in to book
             </Link>
             <Link
               href="/auth/register?role=CUSTOMER"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+              className={buttonClasses({ variant: "secondary", size: "md" })}
             >
               Create an account
             </Link>
@@ -214,7 +214,7 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
           </div>
           <Link
             href={ROLE_HOME[user.role]}
-            className="mt-4 inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md", className: "mt-4" })}
           >
             Go to your dashboard
           </Link>
@@ -282,7 +282,7 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Link
                   href="/dashboard/customer/bookings"
-                  className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className={buttonClasses({ size: "md" })}
                 >
                   View my bookings
                 </Link>
@@ -343,7 +343,7 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
                                 selected
                                   ? "border-accent bg-accent text-white"
                                   : day.hasAvailability
-                                    ? "border-line bg-surface text-ink hover:border-accent"
+                                    ? "border-accent-line bg-accent-soft text-accent hover:border-accent hover:bg-accent hover:text-white"
                                     : "cursor-not-allowed border-line bg-[#f4f2ee] text-muted/60"
                               }`}
                             >
@@ -396,7 +396,7 @@ export function BookingPanel({ technician }: { technician: TechnicianDetail }) {
                                   ? "border-accent bg-accent text-white"
                                   : slot.disabled
                                     ? "cursor-not-allowed border-line bg-[#f4f2ee] text-muted/60 line-through"
-                                    : "border-line bg-surface text-ink hover:border-accent"
+                                    : "border-accent-line bg-accent-soft text-accent hover:border-accent hover:bg-accent hover:text-white"
                               }`}
                             >
                               {slot.label}

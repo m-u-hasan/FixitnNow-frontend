@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
+import { Button } from "@/components/ui/Button";
 import type { Category } from "@/types";
 
 // Landing hero: main message, working search form and popular categories.
@@ -72,13 +73,10 @@ export function Hero({
                 className="h-12 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none"
               />
             </div>
-            <button
-              type="submit"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-5 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
-            >
+            <Button type="submit" size="lg">
               Search services
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            </Button>
           </form>
 
           {popularCategories.length > 0 ? (
@@ -88,7 +86,7 @@ export function Hero({
                 <Link
                   key={category.id}
                   href={`/services?categoryId=${category.id}`}
-                  className="rounded-md border border-line bg-surface px-2.5 py-1 text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="rounded-md border border-accent-line bg-accent-soft px-2.5 py-1 font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-white"
                 >
                   {category.name}
                 </Link>

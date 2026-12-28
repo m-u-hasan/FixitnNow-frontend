@@ -8,7 +8,7 @@ import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { roleMeta } from "@/lib/status";
 import { useAuthStore } from "@/store/auth-store";
@@ -69,7 +69,7 @@ export function UserMenu() {
         </Link>
         <Link
           href="/auth/register"
-          className="inline-flex h-9 items-center rounded-lg border border-accent bg-accent px-3.5 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+          className={buttonClasses({ size: "md", className: "h-9 px-3.5" })}
         >
           Create account
         </Link>
@@ -92,7 +92,7 @@ export function UserMenu() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1.5 text-sm transition-colors hover:border-line hover:bg-surface"
+        className="flex items-center gap-2 rounded-lg border border-transparent px-1.5 py-1.5 text-sm text-accent transition-colors hover:border-accent-line hover:bg-accent-soft"
       >
         <Avatar name={user.name} size="sm" />
         <span className="hidden max-w-28 truncate font-medium text-ink sm:inline">
@@ -129,7 +129,7 @@ export function UserMenu() {
               variant="ghost"
               size="sm"
               onClick={handleLogout}
-              className="w-full justify-start text-[#9a2b21] hover:bg-[#fbeae8]"
+              className="w-full justify-start"
               role="menuitem"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />

@@ -7,7 +7,7 @@ import { CancelBookingDialog } from "@/components/bookings/CancelBookingDialog";
 import { CustomerBookingCard } from "@/components/bookings/CustomerBookingCard";
 import { ReviewDialog } from "@/components/bookings/ReviewDialog";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -89,7 +89,7 @@ export default function CustomerBookingsPage() {
         action={
           <Link
             href="/services"
-            className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md" })}
           >
             Book a service
           </Link>
@@ -116,11 +116,11 @@ export default function CustomerBookingsPage() {
                 "whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                 active
                   ? "border-accent bg-accent text-white"
-                  : "border-line bg-surface text-muted hover:border-accent hover:text-ink",
+                  : "border-accent-line bg-accent-soft text-accent hover:border-accent hover:bg-accent hover:text-white",
               )}
             >
               {label}
-              <span className={cn("ml-1.5", active ? "text-white/80" : "text-muted/80")}>
+              <span className={cn("ml-1.5", active ? "text-white/80" : "text-accent/75")}>
                 {count}
               </span>
             </button>
@@ -165,7 +165,7 @@ export default function CustomerBookingsPage() {
                 statusFilter === "ALL" ? (
                   <Link
                     href="/services"
-                    className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                    className={buttonClasses({ size: "md" })}
                   >
                     Browse services
                   </Link>

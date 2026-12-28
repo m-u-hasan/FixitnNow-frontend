@@ -12,6 +12,7 @@ import {
 import { StatCard } from "@/components/dashboard/StatCard";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TechnicianBookingCard } from "@/components/technician/TechnicianBookingCard";
+import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -76,7 +77,7 @@ export default function TechnicianOverviewPage() {
         action={
           <Link
             href="/dashboard/technician/bookings"
-            className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md" })}
           >
             View all bookings
           </Link>
@@ -156,7 +157,7 @@ export default function TechnicianOverviewPage() {
                     {!hasBio || !hasSkills || !hasLocation ? (
                       <Link
                         href="/dashboard/technician/profile"
-                        className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                        className={buttonClasses({ variant: "secondary", size: "sm" })}
                       >
                         Update profile
                       </Link>
@@ -164,7 +165,7 @@ export default function TechnicianOverviewPage() {
                     {!hasServices ? (
                       <Link
                         href="/dashboard/technician/services"
-                        className="rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                        className={buttonClasses({ variant: "secondary", size: "sm" })}
                       >
                         Add a service
                       </Link>
@@ -193,7 +194,7 @@ export default function TechnicianOverviewPage() {
                 action={
                   <Link
                     href="/dashboard/technician/services"
-                    className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                    className={buttonClasses({ size: "md" })}
                   >
                     Manage services
                   </Link>

@@ -13,6 +13,13 @@
   --accent: #0f5b4c;
   --accent-hover: #0b473c;
   --accent-soft: #e9f2ef;
+  --accent-soft-hover: #d7eae3;
+  --accent-line: #a8cfc4;
+
+  --danger: #9a2b21;
+  --danger-hover: #7f2219;
+  --danger-soft: #fbeae8;
+  --danger-line: #e2c4c0;
 
   --status-amber-bg: #fbf1de;
   --status-amber-ink: #7a4a08;
@@ -52,6 +59,12 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-hover: var(--accent-soft-hover);
+  --color-accent-line: var(--accent-line);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument-serif), Georgia, serif;

@@ -6,7 +6,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CreditCard, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { BookingStatusBadge } from "@/components/bookings/StatusBadge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -91,7 +91,7 @@ export function PayBooking({ bookingId }: { bookingId: string }) {
         action={
           <Link
             href="/dashboard/customer/bookings"
-            className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "sm" })}
           >
             Back to bookings
           </Link>
@@ -106,7 +106,7 @@ export function PayBooking({ bookingId }: { bookingId: string }) {
   const backLink = (
     <Link
       href="/dashboard/customer/bookings"
-      className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-ink"
+      className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
     >
       <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       Back to bookings
@@ -125,7 +125,7 @@ export function PayBooking({ bookingId }: { bookingId: string }) {
             action={
               <Link
                 href="/dashboard/customer/bookings"
-                className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                className={buttonClasses({ size: "md" })}
               >
                 View my bookings
               </Link>
@@ -155,7 +155,7 @@ export function PayBooking({ bookingId }: { bookingId: string }) {
             action={
               <Link
                 href="/dashboard/customer/bookings"
-                className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                className={buttonClasses({ size: "md" })}
               >
                 View my bookings
               </Link>

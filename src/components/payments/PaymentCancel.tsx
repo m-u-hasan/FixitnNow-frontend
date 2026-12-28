@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RotateCcw, XCircle } from "lucide-react";
+import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getPendingPayment } from "@/lib/auth-storage";
@@ -65,7 +66,7 @@ export function PaymentCancel() {
         {pending ? (
           <Link
             href={`/dashboard/customer/bookings/${pending.bookingId}/pay`}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+            className={buttonClasses({ size: "md" })}
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Try payment again
@@ -73,13 +74,13 @@ export function PaymentCancel() {
         ) : null}
         <Link
           href="/dashboard/customer/bookings"
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+          className={buttonClasses({ variant: "secondary", size: "md" })}
         >
           Back to my bookings
         </Link>
         <Link
           href="/"
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+          className={buttonClasses({ variant: "secondary", size: "md" })}
         >
           Home
         </Link>

@@ -170,8 +170,8 @@ export default function TechnicianServicesPage() {
                             <Badge
                               className={
                                 service.isActive
-                                  ? "border-[#c6e4d3] bg-[#e5f3eb] text-[#1c6b43]"
-                                  : "border-[#e2ded5] bg-[#f1efea] text-[#55524c]"
+                                  ? undefined
+                                  : "border-danger-line bg-danger-soft text-danger"
                               }
                             >
                               {service.isActive ? "Live" : "Paused"}
@@ -212,9 +212,8 @@ export default function TechnicianServicesPage() {
                           {service.isActive ? "Pause" : "Activate"}
                         </Button>
                         <Button
-                          variant="secondary"
+                          variant="danger"
                           size="sm"
-                          className="text-[#9a2b21] hover:border-[#e2c4c0] hover:bg-[#fbeae8]"
                           onClick={() => {
                             setDeleteError(null);
                             setDeleteTarget(service);

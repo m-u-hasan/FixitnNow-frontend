@@ -6,86 +6,45 @@ import type {
 } from "@/types";
 
 // Shared labels and badge styles so statuses look the same on every page.
+// Primary teal marks normal states; red is reserved for negative outcomes.
+
+const primaryBadge = "border-accent-line bg-accent-soft text-accent";
+const dangerBadge = "border-danger-line bg-danger-soft text-danger";
 
 export const bookingStatusMeta: Record<
   BookingStatus,
   { label: string; className: string }
 > = {
-  REQUESTED: {
-    label: "Requested",
-    className: "border-[#f0dfc0] bg-[#fbf1de] text-[#7a4a08]",
-  },
-  ACCEPTED: {
-    label: "Accepted",
-    className: "border-[#cfe0f5] bg-[#e8f0fb] text-[#1e4a82]",
-  },
-  DECLINED: {
-    label: "Declined",
-    className: "border-[#f1cbc7] bg-[#fbeae8] text-[#9a2b21]",
-  },
-  PAID: {
-    label: "Paid",
-    className: "border-[#ded2f2] bg-[#f0ebfa] text-[#5b3b99]",
-  },
-  IN_PROGRESS: {
-    label: "In progress",
-    className: "border-[#c6e4d3] bg-[#e5f3eb] text-[#1c6b43]",
-  },
-  COMPLETED: {
-    label: "Completed",
-    className: "border-[#e2ded5] bg-[#f1efea] text-[#55524c]",
-  },
-  CANCELLED: {
-    label: "Cancelled",
-    className: "border-[#e2c4c0] bg-[#f3e4e2] text-[#7a1b14]",
-  },
+  REQUESTED: { label: "Requested", className: primaryBadge },
+  ACCEPTED: { label: "Accepted", className: primaryBadge },
+  DECLINED: { label: "Declined", className: dangerBadge },
+  PAID: { label: "Paid", className: primaryBadge },
+  IN_PROGRESS: { label: "In progress", className: primaryBadge },
+  COMPLETED: { label: "Completed", className: primaryBadge },
+  CANCELLED: { label: "Cancelled", className: dangerBadge },
 };
 
 export const paymentStatusMeta: Record<
   PaymentStatus,
   { label: string; className: string }
 > = {
-  PENDING: {
-    label: "Pending",
-    className: "border-[#f0dfc0] bg-[#fbf1de] text-[#7a4a08]",
-  },
-  COMPLETED: {
-    label: "Paid",
-    className: "border-[#c6e4d3] bg-[#e5f3eb] text-[#1c6b43]",
-  },
-  FAILED: {
-    label: "Failed",
-    className: "border-[#f1cbc7] bg-[#fbeae8] text-[#9a2b21]",
-  },
+  PENDING: { label: "Pending", className: primaryBadge },
+  COMPLETED: { label: "Paid", className: primaryBadge },
+  FAILED: { label: "Failed", className: dangerBadge },
 };
 
 export const roleMeta: Record<Role, { label: string; className: string }> = {
-  CUSTOMER: {
-    label: "Customer",
-    className: "border-[#cfe0f5] bg-[#e8f0fb] text-[#1e4a82]",
-  },
-  TECHNICIAN: {
-    label: "Technician",
-    className: "border-[#c6e4d3] bg-[#e5f3eb] text-[#1c6b43]",
-  },
-  ADMIN: {
-    label: "Admin",
-    className: "border-[#ded2f2] bg-[#f0ebfa] text-[#5b3b99]",
-  },
+  CUSTOMER: { label: "Customer", className: primaryBadge },
+  TECHNICIAN: { label: "Technician", className: primaryBadge },
+  ADMIN: { label: "Admin", className: primaryBadge },
 };
 
 export const activeStatusMeta: Record<
   ActiveStatus,
   { label: string; className: string }
 > = {
-  ACTIVE: {
-    label: "Active",
-    className: "border-[#c6e4d3] bg-[#e5f3eb] text-[#1c6b43]",
-  },
-  BLOCKED: {
-    label: "Blocked",
-    className: "border-[#f1cbc7] bg-[#fbeae8] text-[#9a2b21]",
-  },
+  ACTIVE: { label: "Active", className: primaryBadge },
+  BLOCKED: { label: "Blocked", className: dangerBadge },
 };
 
 // Customers can cancel a booking while it is still waiting to start.

@@ -35,7 +35,7 @@ export function DashboardTabs({ tabs }: { tabs: Tab[] }) {
               "whitespace-nowrap border-b-2 px-3 py-2.5 text-sm transition-colors",
               isActive
                 ? "border-accent font-medium text-accent"
-                : "border-transparent text-muted hover:text-ink",
+                : "border-transparent text-accent/80 hover:border-accent-line hover:bg-accent-soft hover:text-accent",
             )}
           >
             {tab.label}

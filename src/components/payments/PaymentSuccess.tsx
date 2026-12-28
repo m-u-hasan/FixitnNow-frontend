@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, Clock, RefreshCw } from "lucide-react";
 import { BookingStatusBadge } from "@/components/bookings/StatusBadge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Spinner } from "@/components/ui/Spinner";
@@ -127,7 +127,7 @@ export function PaymentSuccess() {
         </p>
         <Link
           href={`/auth/login?next=${encodeURIComponent(next)}`}
-          className="mt-5 inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+          className={buttonClasses({ size: "md", className: "mt-5" })}
         >
           Sign in
         </Link>
@@ -153,13 +153,13 @@ export function PaymentSuccess() {
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/dashboard/customer/bookings"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+            className={buttonClasses({ size: "md" })}
           >
             View my bookings
           </Link>
           <Link
             href="/"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md" })}
           >
             Back to home
           </Link>
@@ -190,7 +190,7 @@ export function PaymentSuccess() {
             action={
               <Link
                 href="/dashboard/customer/bookings"
-                className="inline-flex h-8 items-center rounded-lg border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+                className={buttonClasses({ variant: "secondary", size: "sm" })}
               >
                 View my bookings
               </Link>
@@ -283,13 +283,13 @@ export function PaymentSuccess() {
         <div className="mt-6 flex flex-col gap-2 sm:flex-row">
           <Link
             href="/dashboard/customer/bookings"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+            className={buttonClasses({ size: "md" })}
           >
             View my bookings
           </Link>
           <Link
             href="/"
-            className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md" })}
           >
             Back to home
           </Link>
@@ -360,7 +360,7 @@ export function PaymentSuccess() {
         </Button>
         <Link
           href="/dashboard/customer/bookings"
-          className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+          className={buttonClasses({ variant: "secondary", size: "md" })}
         >
           View my bookings
         </Link>

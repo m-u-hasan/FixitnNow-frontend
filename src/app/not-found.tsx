@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { buttonClasses } from "@/components/ui/Button";
 
 // Custom 404 page shown for unknown routes and invalid technician ids.
 export default function NotFound() {
@@ -20,13 +21,13 @@ export default function NotFound() {
           <div className="mt-7 flex flex-wrap justify-center gap-2">
             <Link
               href="/services"
-              className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className={buttonClasses({ size: "md" })}
             >
               Browse services
             </Link>
             <Link
               href="/"
-              className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+              className={buttonClasses({ variant: "secondary", size: "md" })}
             >
               Back to home
             </Link>

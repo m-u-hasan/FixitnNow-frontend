@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 
 // Friendly fallback for errors thrown while rendering a page.
@@ -32,16 +33,10 @@ export default function RootError({
           Check your connection and try again.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-2">
-          <button
-            type="button"
-            onClick={reset}
-            className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
-          >
-            Try again
-          </button>
+          <Button onClick={reset}>Try again</Button>
           <Link
             href="/"
-            className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+            className={buttonClasses({ variant: "secondary", size: "md" })}
           >
             Back to home
           </Link>

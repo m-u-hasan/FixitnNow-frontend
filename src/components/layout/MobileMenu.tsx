@@ -8,7 +8,7 @@ import { Menu } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { Dialog, DialogContent } from "@/components/ui/Dialog";
 import { roleMeta } from "@/lib/status";
 import { useAuthStore } from "@/store/auth-store";
@@ -47,7 +47,7 @@ export function MobileMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-ink md:hidden"
+        className={buttonClasses({ variant: "secondary", size: "sm", className: "h-9 w-9 px-0 md:hidden" })}
         aria-label="Open menu"
       >
         <Menu className="h-4 w-4" aria-hidden="true" />
@@ -101,7 +101,7 @@ export function MobileMenu() {
                 <Link
                   href={ROLE_HOME[user.role]}
                   onClick={close}
-                  className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white"
+                className={buttonClasses({ size: "md" })}
                 >
                   Go to dashboard
                 </Link>
@@ -115,14 +115,14 @@ export function MobileMenu() {
               <Link
                 href="/auth/login"
                 onClick={close}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-line bg-surface px-4 text-sm font-medium text-ink"
+                className={buttonClasses({ variant: "secondary", size: "md" })}
               >
                 Sign in
               </Link>
               <Link
                 href="/auth/register"
                 onClick={close}
-                className="inline-flex h-10 items-center justify-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white"
+                  className={buttonClasses({ size: "md" })}
               >
                 Create account
               </Link>

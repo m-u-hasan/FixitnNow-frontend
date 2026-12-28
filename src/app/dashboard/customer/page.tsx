@@ -7,6 +7,7 @@ import { CalendarDays, CheckCircle2, Clock, CreditCard } from "lucide-react";
 import { BookingStatusBadge } from "@/components/bookings/StatusBadge";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -93,7 +94,7 @@ export default function CustomerOverviewPage() {
         action={
           <Link
             href="/services"
-            className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+            className={buttonClasses({ size: "md" })}
           >
             Book a service
           </Link>
@@ -195,14 +196,14 @@ export default function CustomerOverviewPage() {
                     {upcoming.status === "ACCEPTED" ? (
                       <Link
                         href={`/dashboard/customer/bookings/${upcoming.id}/pay`}
-                        className="inline-flex h-9 items-center rounded-lg border border-accent bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                        className={buttonClasses({ size: "sm" })}
                       >
                         Pay now
                       </Link>
                     ) : (
                       <Link
                         href="/dashboard/customer/bookings"
-                        className="inline-flex h-9 items-center rounded-lg border border-line bg-surface px-3.5 text-xs font-medium text-ink transition-colors hover:border-[#d6d0c4]"
+                        className={buttonClasses({ variant: "secondary", size: "sm" })}
                       >
                         Manage booking
                       </Link>
@@ -217,7 +218,7 @@ export default function CustomerOverviewPage() {
                   </p>
                   <Link
                     href="/services"
-                    className="inline-flex h-9 items-center rounded-lg border border-accent bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                    className={buttonClasses({ size: "sm" })}
                   >
                     Browse services
                   </Link>

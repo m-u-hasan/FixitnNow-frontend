@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
+import { buttonClasses } from "@/components/ui/Button";
 import { StarRating } from "@/components/ui/StarRating";
 import { formatBDT } from "@/lib/format";
 import type { TechnicianListItem } from "@/types";
@@ -64,12 +65,7 @@ export function TechnicianCard({ technician }: { technician: TechnicianListItem 
             <Badge key={category}>{category}</Badge>
           ))}
           {skills.map((skill) => (
-            <span
-              key={skill}
-              className="rounded-md border border-line px-2 py-0.5 text-xs text-muted"
-            >
-              {skill}
-            </span>
+            <Badge key={skill}>{skill}</Badge>
           ))}
         </div>
       ) : null}
@@ -89,7 +85,7 @@ export function TechnicianCard({ technician }: { technician: TechnicianListItem 
         </div>
         <Link
           href={`/technicians/${technician.id}`}
-          className="inline-flex items-center gap-1 rounded-lg border border-line px-2.5 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+          className={buttonClasses({ variant: "secondary", size: "sm" })}
         >
           Profile
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

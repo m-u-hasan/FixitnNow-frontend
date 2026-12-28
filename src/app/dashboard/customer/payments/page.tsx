@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { PaymentStatusBadge } from "@/components/bookings/StatusBadge";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { buttonClasses } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -57,7 +58,7 @@ export default function CustomerPaymentsPage() {
               action={
                 <Link
                   href="/dashboard/customer/bookings"
-                  className="inline-flex h-10 items-center rounded-lg border border-accent bg-accent px-4 text-sm font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                  className={buttonClasses({ size: "md" })}
                 >
                   View bookings
                 </Link>

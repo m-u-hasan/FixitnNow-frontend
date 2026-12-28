@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 import { BookingStatusBadge } from "@/components/bookings/StatusBadge";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
 import { formatBDT, formatDateTime } from "@/lib/format";
 import { CANCELLABLE_STATUSES } from "@/lib/status";
 import type { Booking } from "@/types";
@@ -79,7 +79,7 @@ export function CustomerBookingCard({
           {booking.status === "ACCEPTED" ? (
             <Link
               href={`/dashboard/customer/bookings/${booking.id}/pay`}
-              className="inline-flex h-9 items-center rounded-lg border border-accent bg-accent px-3.5 text-xs font-medium text-white transition-colors hover:border-accent-hover hover:bg-accent-hover"
+              className={buttonClasses({ size: "sm" })}
             >
               Pay now
             </Link>

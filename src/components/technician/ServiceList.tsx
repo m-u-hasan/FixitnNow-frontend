@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { buttonClasses } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatBDT } from "@/lib/format";
 import type { ServiceWithCategory } from "@/types";
@@ -58,7 +59,7 @@ export function ServiceList({
                   </span>
                   <a
                     href={`#booking-${technicianId}`}
-                    className="rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                    className={buttonClasses({ variant: "secondary", size: "sm" })}
                   >
                     Book this
                   </a>

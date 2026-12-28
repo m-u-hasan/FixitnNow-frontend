@@ -280,7 +280,7 @@ function TechnicianProfileForm({ profile }: { profile: TechnicianProfile | null 
                     type="button"
                     onClick={() => removeSkill(skill)}
                     aria-label={`Remove ${skill}`}
-                    className="rounded text-muted transition-colors hover:text-[#9a2b21]"
+                    className="rounded text-accent/70 transition-colors hover:text-danger"
                   >
                     <X className="h-3 w-3" aria-hidden="true" />
                   </button>

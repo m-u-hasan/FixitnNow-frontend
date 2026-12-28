@@ -78,14 +78,14 @@ export default function TechnicianBookingsPage() {
                 "whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                 active
                   ? "border-accent bg-accent text-white"
-                  : "border-line bg-surface text-muted hover:border-accent hover:text-ink",
+                  : "border-accent-line bg-accent-soft text-accent hover:border-accent hover:bg-accent hover:text-white",
               )}
             >
               {label}
               <span
                 className={cn(
                   "ml-1.5",
-                  active ? "text-white/80" : "text-muted/80",
+                  active ? "text-white/80" : "text-accent/75",
                 )}
               >
                 {count}

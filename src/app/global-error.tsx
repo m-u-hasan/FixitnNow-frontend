@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { buttonClasses } from "@/components/ui/Button";
 import "./globals.css";
 
 // Last-resort error screen when the root layout itself fails.
@@ -27,7 +28,7 @@ export default function GlobalError({
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-10 items-center rounded-lg bg-[#0f5b4c] px-4 text-sm font-medium text-white"
+            className={buttonClasses({ size: "md", className: "mt-6" })}
           >
             Try again
           </button>

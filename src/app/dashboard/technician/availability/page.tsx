@@ -284,9 +284,9 @@ export default function TechnicianAvailabilityPage() {
                                 className="h-9 rounded-lg border border-line bg-surface px-2.5 text-sm text-ink focus:border-accent focus:outline-none"
                               />
                               <Button
-                                variant="ghost"
+                                variant="danger"
                                 size="sm"
-                                className="text-[#9a2b21] hover:bg-[#fbeae8]"
+                                className="px-2.5"
                                 onClick={() => removeBlock(day, index)}
                                 aria-label={`Remove ${dayName} block ${index + 1}`}
                               >

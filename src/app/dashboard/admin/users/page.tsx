@@ -253,9 +253,8 @@ export default function AdminUsersPage() {
                               </span>
                             ) : user.activeStatus === "ACTIVE" ? (
                               <Button
-                                variant="secondary"
+                                variant="danger"
                                 size="sm"
-                                className="text-[#9a2b21] hover:border-[#e2c4c0] hover:bg-[#fbeae8]"
                                 onClick={() => openAction(user)}
                               >
                                 Block
@@ -313,9 +312,8 @@ export default function AdminUsersPage() {
                           <span className="text-xs text-muted">Current account</span>
                         ) : user.activeStatus === "ACTIVE" ? (
                           <Button
-                            variant="secondary"
+                            variant="danger"
                             size="sm"
-                            className="text-[#9a2b21] hover:border-[#e2c4c0] hover:bg-[#fbeae8]"
                             onClick={() => openAction(user)}
                           >
                             Block
