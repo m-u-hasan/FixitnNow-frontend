@@ -12,8 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Installed agent skill assets, not part of the web app source.
-    ".kilo/**",
+    // Hidden tooling directories are not part of the web app source.
+    "**/.*/**",
   ]),
 ]);
 
