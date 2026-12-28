@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { CategoryBadge } from "@/components/ui/CategoryBadge";
 import { DialogContent } from "@/components/ui/Dialog";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -182,7 +183,7 @@ export default function AdminCategoriesPage() {
                     {categories.map((category) => (
                       <tr key={category.id}>
                         <td className="px-4 py-3.5 font-medium text-ink">
-                          {category.name}
+                          <CategoryBadge name={category.name} />
                         </td>
                         <td className="px-4 py-3.5 text-muted">
                           {category.description || "—"}
@@ -200,7 +201,7 @@ export default function AdminCategoriesPage() {
                 {categories.map((category) => (
                   <Card key={category.id} className="p-4">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="font-medium text-ink">{category.name}</p>
+                      <CategoryBadge name={category.name} />
                       <span className="shrink-0 text-xs text-muted">
                         {formatDate(category.createdAt)}
                       </span>

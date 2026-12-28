@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClasses } from "@/components/ui/Button";
+import { CategoryBadge } from "@/components/ui/CategoryBadge";
 import { StarRating } from "@/components/ui/StarRating";
 import { formatBDT } from "@/lib/format";
 import type { TechnicianListItem } from "@/types";
@@ -62,7 +63,7 @@ export function TechnicianCard({ technician }: { technician: TechnicianListItem 
       {categories.length > 0 || skills.length > 0 ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {categories.map((category) => (
-            <Badge key={category}>{category}</Badge>
+            <CategoryBadge key={category} name={category} />
           ))}
           {skills.map((skill) => (
             <Badge key={skill}>{skill}</Badge>

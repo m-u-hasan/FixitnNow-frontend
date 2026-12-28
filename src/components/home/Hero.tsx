@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { getCategoryVisual, HERO_IMAGE } from "@/lib/category-visuals";
 import type { Category } from "@/types";
 
 // Landing hero: main message, working search form and popular categories.
@@ -16,6 +17,11 @@ export function Hero({
   techniciansTotal: number;
 }) {
   const popularCategories = categories.slice(0, 5);
+  const heroIcons = [
+    getCategoryVisual("Electrical"),
+    getCategoryVisual("Plumbing"),
+    getCategoryVisual("Carpentry"),
+  ];
 
   return (
     <section className="border-b border-line">
@@ -82,15 +88,30 @@ export function Hero({
           {popularCategories.length > 0 ? (
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted">
               <span>Popular:</span>
-              {popularCategories.map((category) => (
-                <Link
-                  key={category.id}
-                  href={`/services?categoryId=${category.id}`}
-                  className="rounded-md border border-accent-line bg-accent-soft px-2.5 py-1 font-medium text-accent transition-colors hover:border-accent hover:bg-accent hover:text-white"
-                >
-                  {category.name}
-                </Link>
-              ))}
+              {popularCategories.map((category) => {
+                const visual = getCategoryVisual(category.name);
+                const Icon = visual.icon;
+
+                return (
+                  <Link
+                    key={category.id}
+                    href={`/services?categoryId=${category.id}`}
+                    className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-medium transition-all duration-150 hover:-translate-y-px hover:shadow-sm"
+                    style={{
+                      backgroundColor: visual.bg,
+                      borderColor: visual.border,
+                      color: visual.ink,
+                    }}
+                  >
+                    <Icon
+                      className="h-3.5 w-3.5"
+                      style={{ color: visual.accent }}
+                      aria-hidden="true"
+                    />
+                    {category.name}
+                  </Link>
+                );
+              })}
             </div>
           ) : null}
 
@@ -102,16 +123,39 @@ export function Hero({
         </div>
 
         <div className="relative mx-auto w-full max-w-sm lg:mx-0 lg:justify-self-end">
-          <div className="rounded-[14px] border border-line bg-surface p-5">
-            <Image
-              src="/illustrations/general.svg"
-              alt="A house with repair tools"
-              width={320}
-              height={240}
-              priority
-              className="h-auto w-full rounded-lg"
-            />
-            <div className="mt-4 flex items-start gap-3 border-t border-line pt-4">
+          <div className="rounded-[16px] border border-line bg-surface p-2 shadow-[0_24px_50px_-36px_rgba(28,27,25,0.5)]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-[#f2efe8]">
+              <Image
+                src={HERO_IMAGE.image}
+                alt={HERO_IMAGE.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 384px, (min-width: 640px) 384px, 90vw"
+                className="object-cover"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+              <div
+                className="absolute left-3 top-3 flex items-center gap-1.5"
+                aria-hidden="true"
+              >
+                {heroIcons.map((visual) => {
+                  const Icon = visual.icon;
+                  return (
+                    <span
+                      key={visual.key}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl shadow-sm ring-1 ring-white/35"
+                      style={{ backgroundColor: visual.accent, color: "#fff" }}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="mt-4 flex items-start gap-3 border-t border-line px-2 pb-2 pt-4">
               <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
                 1
               </span>
@@ -123,7 +167,7 @@ export function Hero({
           </div>
           <div
             aria-hidden="true"
-            className="absolute -bottom-3 -left-3 -z-10 h-28 w-28 rounded-bl-[14px] border-b-2 border-l-2 border-[#d4e4df]"
+            className="absolute -bottom-3 -left-3 -z-10 h-28 w-28 rounded-bl-[16px] border-b-2 border-l-2 border-accent-line"
           />
         </div>
       </div>

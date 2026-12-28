@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { ServiceFormDialog } from "@/components/technician/ServiceFormDialog";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
+import { CategoryBadge } from "@/components/ui/CategoryBadge";
 import { Card } from "@/components/ui/Card";
 import { DialogContent } from "@/components/ui/Dialog";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -165,7 +166,7 @@ export default function TechnicianServicesPage() {
                               {service.title}
                             </h2>
                             {service.category?.name ? (
-                              <Badge>{service.category.name}</Badge>
+                              <CategoryBadge name={service.category.name} />
                             ) : null}
                             <Badge
                               className={

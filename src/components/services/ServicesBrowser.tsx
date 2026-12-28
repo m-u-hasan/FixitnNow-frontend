@@ -354,8 +354,12 @@ export function ServicesBrowser() {
             serviceItems.length > 0 ? (
               <>
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                  {serviceItems.map((service) => (
-                    <ServiceCard key={service.id} service={service} />
+                  {serviceItems.map((service, index) => (
+                    <ServiceCard
+                      key={service.id}
+                      service={service}
+                      priority={index < 6}
+                    />
                   ))}
                 </div>
                 <div className="mt-6">
