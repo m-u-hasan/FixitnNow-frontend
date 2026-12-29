@@ -22,8 +22,10 @@ function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        staleTime: 30_000,
+        staleTime: 5 * 60_000,
+        gcTime: 30 * 60_000,
         refetchOnWindowFocus: false,
+        refetchOnReconnect: false,
         // Do not retry errors that the server already explained (4xx).
         retry: (failureCount, error) => {
           if (error instanceof ApiError && error.statusCode >= 400 && error.statusCode < 500) {
@@ -129,7 +131,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       {children}
       <Toaster
         position="top-right"
-        duration={4000}
+        duration={2500}
         toastOptions={{
           style: {
             background: "#ffffff",

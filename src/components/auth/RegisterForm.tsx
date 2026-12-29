@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UserRound, Wrench } from "lucide-react";
@@ -12,10 +12,19 @@ import { AuthAside } from "@/components/auth/AuthAside";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
-import { register as registerAccount } from "@/lib/api/auth";
+import { login, getMe, register as registerAccount } from "@/lib/api/auth";
 import { getErrorMessage } from "@/lib/get-error-message";
+import { queryKeys } from "@/lib/query-keys";
+import { useAuthStore } from "@/store/auth-store";
 import { cn } from "@/lib/utils";
 import { registerSchema, type RegisterValues } from "@/lib/validations";
+import type { AuthUser, Role } from "@/types";
+
+const ROLE_HOME: Record<Role, string> = {
+  CUSTOMER: "/dashboard/customer",
+  TECHNICIAN: "/dashboard/technician",
+  ADMIN: "/dashboard/admin",
+};
 
 function getSafeNext(value: string | null) {
   if (!value) return null;
@@ -40,10 +49,13 @@ const ROLE_OPTIONS = [
 
 // Registration screen with account type selection. The backend creates the
 // user (and an empty technician profile for technicians) but does not log
-// in automatically, so we redirect to the login page with a note.
+// in automatically, so after registering we sign the new user in and send
+// them straight to their dashboard.
 export function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const queryClient = useQueryClient();
+  const setSession = useAuthStore((state) => state.setSession);
   const nextPath = getSafeNext(searchParams.get("next"));
   const requestedRole =
     searchParams.get("role") === "TECHNICIAN" ? "TECHNICIAN" : "CUSTOMER";
@@ -69,15 +81,20 @@ export function RegisterForm() {
   const selectedRole = useWatch({ control, name: "role" });
 
   const mutation = useMutation({
-    mutationFn: registerAccount,
-    onSuccess: (_user, values) => {
-      toast.success("Account created. Sign in to continue.");
-      const params = new URLSearchParams({
+    mutationFn: async (values: RegisterValues) => {
+      await registerAccount(values);
+      const { accessToken } = await login({
         email: values.email,
-        registered: "1",
+        password: values.password,
       });
-      if (nextPath) params.set("next", nextPath);
-      router.replace(`/auth/login?${params.toString()}`);
+      const user: AuthUser = await getMe(accessToken);
+      return { token: accessToken, user };
+    },
+    onSuccess: ({ token, user }) => {
+      setSession(token, user);
+      queryClient.setQueryData(queryKeys.me, user);
+      toast.success(`Welcome, ${user.name.split(" ")[0]}!`);
+      router.replace(nextPath ?? ROLE_HOME[user.role]);
     },
     onError: (error) => {
       const message = getErrorMessage(
@@ -91,12 +108,7 @@ export function RegisterForm() {
 
   function onSubmit(values: RegisterValues) {
     setFormError(null);
-    mutation.mutate({
-      name: values.name,
-      email: values.email,
-      password: values.password,
-      role: values.role,
-    });
+    mutation.mutate(values);
   }
 
   return (

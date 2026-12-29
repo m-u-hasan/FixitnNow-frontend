@@ -94,8 +94,8 @@ export function LoginForm() {
   }
 
   function fillDemoAdmin() {
-    setValue("email", "admin@test.com", { shouldValidate: true });
-    setValue("password", "123456", { shouldValidate: true });
+    setValue("email", "admin@fixitnow.com", { shouldValidate: true });
+    setValue("password", "admin123", { shouldValidate: true });
   }
 
   return (
@@ -209,9 +209,9 @@ export function LoginForm() {
             </button>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-muted">
-            Email: <span className="font-mono text-ink">admin@test.com</span>
+            Email: <span className="font-mono text-ink">admin@fixitnow.com</span>
             {" · "}
-            Password: <span className="font-mono text-ink">123456</span>
+            Password: <span className="font-mono text-ink">admin123</span>
           </p>
         </div>
 
